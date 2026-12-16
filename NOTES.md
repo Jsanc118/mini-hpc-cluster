@@ -23,3 +23,9 @@
 - HashiCorp's apt repository may not support version 26.04 yet, so I pointed it at "noble" (24.04)
 - This works because Terraform is a single self-contained program
 - Installed Terraform v1.17.3
+
+## Phase 1: One container by hand
+- A container shares the host kernel (slurmd -C showed host uptime, all 20 CPUs, all memory)
+- Containers have no CPU/memory limits unless setm so nodes will need limits
+- Each MUNGE install generates its own random key, so all nodes must share one key
+
