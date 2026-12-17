@@ -29,3 +29,9 @@
 - Containers have no CPU/memory limits unless setm so nodes will need limits
 - Each MUNGE install generates its own random key, so all nodes must share one key
 
+## Phase 3:manual 3-node Slurm cluster running(Ubuntu 26.04, cgroups disabled)
+
+- slurmd failed: "cannot connect to dbus" / "Unable to initialize cgroup plugin".
+- slurmd tries to set up cgroups through systemd, which containers don't have. WSL uses cgroup v2, and Slurm 23.11 
+  (Ubuntu 24.04) can't turn cgroups off. 
+- Fix: switched the image to Ubuntu 26.04 (Slurm 25.11) and added cgroup.conf with CgroupPlugin=disabled.

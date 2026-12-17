@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 #tell apt to never stop and ask questions while building
 ENV DEBIAN_FRONTEND=noninteractive
