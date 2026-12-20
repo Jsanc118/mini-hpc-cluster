@@ -10,3 +10,7 @@ RUN apt-get update && \
 
 #A normal user who will submit jobs (clusters dont run jobs as root)
 RUN useradd --create-home --uid 1001 hpcuser
+
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
